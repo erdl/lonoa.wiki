@@ -61,13 +61,27 @@ At the top left of the graph there is an arrow pointed downward, click on the ar
 
 TO-DO
 
-## 2.4 Checking data source for data-WebCtrl:
+## 2.4 HOBO
 
-## 2.5 Manually upload missing data to database:
+### 2.4.1 Checking data source for data
+
+TO-DO
+
+### 2.4.2 Manual Download
+
+TO-DO
+
+### 2.4.3 Script Download
+
+TO-DO
+
+# 3. Database Data Upload
+
+## 3.1 Manually upload missing data to database:
  1. Once you have the CSV containing the missing data, you will need to reformat it to be able to upload it to the database.
  1. 
  1. 
 
-### 2.4.1 Option 1:
+### 3.1.1 Option 1
 
-### 2.4.2 Option 2:
+### 3.2.2 Option 2
