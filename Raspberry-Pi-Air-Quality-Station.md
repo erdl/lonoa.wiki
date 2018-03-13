@@ -8,7 +8,9 @@ For this project we will be following a [blog post for a Raspberry Pi Air Qualit
 * [DS3231 AT24C32 Real Time Clock](https://www.ebay.com/itm/DS3231-AT24C32-IIC-precision-Real-time-clock-RTC-memory-module-For-Arduino/201478295970?hash=item2ee90ad1a2:g:UA8AAOSwHQ9WYHza)
 * [Canakit Raspberry Pi Wifi Adapter](https://www.canakit.com/raspberry-pi-wifi.html)
 
-I will be following the blog post line by line for the majority of the tutorial, however i will be noting some stuff down as a filler if i felt it was something that was left out from the blog.
+I will be following the blog post line by line for the majority of the tutorial and will try my best to stick with the blog post to avoid confusion, however i will be writing notes in each section as a filler if there were things that i thought were missing.
+
+For the wiring diagrams, i will be using fritzing and will be adding one sensor module at a time to finally work our way to the [completed wiring diagram like so.](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/airpi_fritzing-view.png)
 
 # Basic Software Setup
 To open up the configuration for the raspberry pi, run the following in the command line
