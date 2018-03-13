@@ -29,7 +29,11 @@ As the blog mentioned, the RTC we purchased did had a recharging circuit and the
 
 ![](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/rtc-zs-042-raspberry-pi.jpg)
 
-Continue on with the hardware test as stated in the blog.
+Continue on with rest of the hardware test as stated in the blog.
+
+Here is how your setup should look like with the RTC connected.
+
+![](https://scontent-lax3-1.xx.fbcdn.net/v/t34.0-12/28907783_1558172054231277_281432904_n.jpg?oh=df7dca9ef76e47876a343830bc0595e1&oe=5AAB01AA)
 
 
 So as to why we needed a RTC, the raspberry pi does not have a built-in RTC like your computer.  [Reason why is because it is so that the manufacturer can save money.](http://raspberrypi.tomasgreno.cz/ntp-client-and-server.html)  The raspberry pi instead asks a server when it boots up to keep track of time, however this relies on internet connection. Since we were dealing with timestamps we thought it was necessary to use a RTC which will keep track of time for the raspberry pi.
