@@ -31,7 +31,7 @@ As the blog mentioned, the RTC we purchased did had a recharging circuit and the
 
 Continue on with rest of the hardware test as stated in the blog.
 
-Here is how your setup should look like with the RTC connected.
+Here is how your setup should look like with the RTC connected, note only 5V/VCC, GND, SCL, and SDA are needed to be connected.
 
 ![](https://i.gyazo.com/f5b44e1e8c17dae68c97078b89b4d326.png)
 ![](https://i.gyazo.com/4cbf0fd79b839cefba5a110ddeb95fcf.png)
