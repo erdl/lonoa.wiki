@@ -37,8 +37,12 @@ Here is how your setup should look like with the RTC connected, note only 5V/VCC
 ![](https://i.gyazo.com/4cbf0fd79b839cefba5a110ddeb95fcf.png)
 
 So as to why we needed a RTC, the raspberry pi does not have a built-in RTC like your computer.  [Reason why is because it is so that the manufacturer can save money.](http://raspberrypi.tomasgreno.cz/ntp-client-and-server.html)  The raspberry pi instead asks a server when it boots up to keep track of time, however this relies on internet connection. Since we were dealing with timestamps we thought it was necessary to use a RTC which will keep track of time for the raspberry pi.
-# VOC/CO2 
 
+# CCS811 CO2/VOC
+So this sensor was not used in the blog post, however i was able to complete the setup by following the [documentation provided by Adafruit](https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/raspberry-pi-wiring-test).  If you ever buy parts from adafruit or sparkfun, they normally provide great documentation.  I was able to get the sensor working fine by following the guide.
+
+![](https://i.gyazo.com/987f5f74168df2ae5d6f338e0c56eca1.jpg)
+![](https://i.gyazo.com/564a8153a4af0797317612be3b216c90.png)
 # Useful Diagrams
 
 Raspberry Pi 2 Model B GPIO Header
