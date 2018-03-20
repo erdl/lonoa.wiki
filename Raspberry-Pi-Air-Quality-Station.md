@@ -16,7 +16,7 @@ For the wiring diagrams, i will be using fritzing and will be adding one sensor 
 To open up the configuration for the raspberry pi, run the following in the command line
 > sudo raspi-config
 
-I was not able to install the following packages, although i did not find it necessary for what we were trying to accomplish for our air quality station.
+I was not able to install the following packages for the installation portion, however i did not find it to be necessary for what we were trying to accomplish with the air quality station.
 > TODO: put packages that were not able to install
 
 
@@ -25,7 +25,7 @@ I was not able to install the following packages, although i did not find it nec
 The documentation in the wiki was sufficient to properly install the RTC, although i skipped the AirPi software portion for now as i wanted to focus on getting the RTC working first.
 
 ## Hardware Setup
-As the blog mentioned, the RTC we purchased did had a recharging circuit and the battery we used was a CR2032 which is non-rechargeable.  The surface-mount resistor was removed as shown in the diagram.
+As the blog mentioned, the RTC we purchased did had a recharging circuit and the battery we used was a CR2032 which is non-rechargeable.  The surface-mount resistor was removed as shown in the diagram (200 ohm resistor).
 
 ![](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/rtc-zs-042-raspberry-pi.jpg)
 
