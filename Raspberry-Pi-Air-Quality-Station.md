@@ -33,7 +33,7 @@ Continue on with rest of the hardware test as stated in the blog.
 
 Here is how your setup should look like with the RTC connected.
 
-![](https://scontent-lax3-1.xx.fbcdn.net/v/t34.0-12/28907783_1558172054231277_281432904_n.jpg?oh=df7dca9ef76e47876a343830bc0595e1&oe=5AAB01AA)
+![](https://i.gyazo.com/f5b44e1e8c17dae68c97078b89b4d326.png)
 
 
 So as to why we needed a RTC, the raspberry pi does not have a built-in RTC like your computer.  [Reason why is because it is so that the manufacturer can save money.](http://raspberrypi.tomasgreno.cz/ntp-client-and-server.html)  The raspberry pi instead asks a server when it boots up to keep track of time, however this relies on internet connection. Since we were dealing with timestamps we thought it was necessary to use a RTC which will keep track of time for the raspberry pi.
