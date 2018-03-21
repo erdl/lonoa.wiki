@@ -43,6 +43,18 @@ So this sensor was not used in the blog post, however i was able to complete the
 
 ![](https://i.gyazo.com/987f5f74168df2ae5d6f338e0c56eca1.jpg)
 ![](https://i.gyazo.com/564a8153a4af0797317612be3b216c90.png)
+
+# PMS5003 
+## Hardware Setup
+So in the blog he completely left out on how he actually hooked up the sensor to his board.  The PMS5003 uses some type of female 8 pin connector that i was not able to find a male connector for.  
+![](https://i.gyazo.com/33e563cb2bdcdee2ae966a0750aac2a9.png)
+
+I contacted the blog writer on how he connected the sensor and here is his reply.
+![](https://i.gyazo.com/670558cd1322a402b7d105e5f5298fe6.png)
+
+Following his advice, I cut the connector off the cable and spliced each wire to the end of a jumper wire.  Then i soldered the spliced wire to ensure connectivity and finished it off with heat shrink tubing to protect the splice.  The end result looks like this.  
+![](https://i.gyazo.com/9230738e7053a45e01e1feb0362f4ba0.jpg)
+
 # Useful Diagrams
 
 Raspberry Pi 2 Model B GPIO Header
