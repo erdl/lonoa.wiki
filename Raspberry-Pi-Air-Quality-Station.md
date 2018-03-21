@@ -57,6 +57,10 @@ Following his advice, I cut the connector off the cable and spliced each wire to
 
 Here is a [guide on how to hand splice wires together](https://www.knowyourparts.com/technical-resources/electrical/hand-wire-splicing-technique/).
 
+For wiring the sensor to the raspberry pi 3, refer to these two pictures.  One is for the sensor pin to raspberry  pi and the other is for pin numbering.
+![](https://i.gyazo.com/899ee0e42087e2be9758245d0658295f.png)
+![](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/pms5003_wires.jpg)
+
 # Useful Diagrams
 
 Raspberry Pi 2 Model B GPIO Header
