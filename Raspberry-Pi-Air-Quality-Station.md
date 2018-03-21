@@ -52,7 +52,7 @@ So in the blog he completely left out on how he actually hooked up the sensor to
 I contacted the blog writer on how he connected the sensor and here is his reply.
 ![](https://i.gyazo.com/670558cd1322a402b7d105e5f5298fe6.png)
 
-Following his advice, I cut the connector off the cable and spliced each wire to the end of a jumper wire.  Then i soldered the spliced wire to ensure connectivity and finished it off with heat shrink tubing to protect the splice.  The end result looks like this.  
+Following his advice, I cut the connector off the cable and spliced each wire to the end of a jumper wire.  Then i soldered the spliced wire to ensure connectivity and finished it off with heat shrink tubing to protect the splice.  The end result looks like this.  Here is a [guide on how to hand splice wires together](https://www.knowyourparts.com/technical-resources/electrical/hand-wire-splicing-technique/).
 ![](https://i.gyazo.com/9230738e7053a45e01e1feb0362f4ba0.jpg)
 
 # Useful Diagrams
