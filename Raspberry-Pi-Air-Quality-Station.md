@@ -19,29 +19,6 @@ To open up the configuration for the raspberry pi, run the following in the comm
 I was not able to install the following packages for the installation portion, however i did not find it to be necessary for what we were trying to accomplish with the air quality station.
 > TODO: put packages that were not able to install
 
-# PMS5003 
-The guide for setting up the PMS5003 was not enough to get the sensor running, so for this sensor i will be explaining the steps i did.  This includes both the hardware and software portion of the sensor.
-## Hardware Setup
-So in the blog he completely left out on how he actually hooked up the sensor to his board as the PMS5003 uses some type of female 8 pin connector that i was not able to find a male connector for.  
-![](https://i.gyazo.com/33e563cb2bdcdee2ae966a0750aac2a9.png)
-
-I contacted the blog writer on how he connected the sensor and here is his reply.
-![](https://i.gyazo.com/670558cd1322a402b7d105e5f5298fe6.png)
-
-Following his advice, I cut the connector off the cable and spliced each wire to the end of a jumper wire.  Then i soldered the spliced wire to ensure connectivity and finished it off with heat shrink tubing to protect the splice.  The end result looks like this.  
-![](https://i.gyazo.com/9230738e7053a45e01e1feb0362f4ba0.jpg)
-
-Here is a [guide on how to hand splice wires together](https://www.knowyourparts.com/technical-resources/electrical/hand-wire-splicing-technique/).
-
-For wiring the sensor to the raspberry pi 3, refer to these two pictures.  One is for the sensor pin to raspberry pi and the other is for pin numbering.
-![](https://i.gyazo.com/899ee0e42087e2be9758245d0658295f.png)
-![](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/pms5003_wires.jpg)
-
-## Software Setup
-Unlike the other sensors that we will be using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for the sensor is a 32 byte frame, where the first two bytes are fixed start characters used to signal the beginning of the frame. 
-
-
-
 # Useful Diagrams
 
 Raspberry Pi 2 Model B GPIO Header
