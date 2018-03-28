@@ -19,12 +19,6 @@ To open up the configuration for the raspberry pi, run the following in the comm
 I was not able to install the following packages for the installation portion, however i did not find it to be necessary for what we were trying to accomplish with the air quality station.
 > TODO: put packages that were not able to install
 
-# CCS811 CO2/VOC
-So this sensor was not used in the blog post, however i was able to complete the setup by following the [documentation provided by Adafruit](https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/raspberry-pi-wiring-test).  If you ever buy parts from adafruit or sparkfun, they normally provide great documentation.  I was able to get the sensor working fine by following the guide.
-
-![](https://i.gyazo.com/987f5f74168df2ae5d6f338e0c56eca1.jpg)
-![](https://i.gyazo.com/564a8153a4af0797317612be3b216c90.png)
-
 # PMS5003 
 The guide for setting up the PMS5003 was not enough to get the sensor running, so for this sensor i will be explaining the steps i did.  This includes both the hardware and software portion of the sensor.
 ## Hardware Setup
