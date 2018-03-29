@@ -36,6 +36,8 @@ We can also check if the unpack() method actually parsed the binary data correct
 
 >    print int(ord(s[4])*256 + ord(s[5]))
 
+and this should be the same value as the parsed value pm1_standard.
+
 The parsed data will give us the following:
 1. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) standard units
 2. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) environmental units
