@@ -27,7 +27,13 @@ In serial communication, there are protocols built-in so that we can check the v
 
 [Resource to better understand framing in serial communication](https://eli.thegreenplace.net/2009/08/12/framing-in-serial-communications)
 
-The resulting data from the serial line is in binary format (if used directly it is outputted as an ascii character) and can be parsed into a Python type by using the unpack() method from struct library.  This portion was taken from the [adafruit's circuitpython example code.](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36)  This method returns a tuple of integers according to the struct library documentation.  I was not able to find much information of why the format string is ">HHHHHHHHHHHHHH".
+The resulting data from the serial line is in binary format where each data block is represented by an 8 bit high and low (i.e. there is data 1 high 8 bits and data 1 low 8 bits).  To parse this into an integer that we can use, we can use the unpack() method from the struct library which will do the convert the two unsigned 8 bit integer into a unsigned 16 bit integer.  The format string is ">HHHHHHHHHHHHHH" was taken from the [adafruit's circuipython example code](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36).
+
+We can check if the unpack() method actually parsed the binary data correctly by manually doing the conversion ourselves [as from this forum](http://forum.arduino.cc/index.php?topic=40978.0).  If we wanted to check data 1, we would do the following
+> s = ser.read(32)
+> int(ord(s[4])*256 + ord(s[5]))
+
+and it should give us the same value as our parsed value where s[4] represents data 1 high 8 bit and s[5] represents data 1 low 8 bit.
 
 The parsed data will give us the following:
 1. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) standard units
