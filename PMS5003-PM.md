@@ -18,23 +18,23 @@ Now that we have a cable that can be connected to the breadboard, refer to these
 ![](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/pms5003_wires.jpg)
 
 ## Software Setup
-Unlike the other sensors that we have been using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for this sensor is a 32 byte frame, which means that each "message" the sensor sends is 32 bytes long.  [To see what each byte of the frame represents refer to pages 13 - 14 of the transport protocol-Active mode table.](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)  
+Unlike the other sensors that we have been using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for this sensor is a 32 byte frame, which means that each "message" the sensor sends is 32 bytes long.  [To see what each byte of the frame represents refer to pages 13 - 14 of the transport protocol-Active mode table.](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)  Note that each byte is an 8 bit binary data, meaning that to use data 1, which is represented by data 1 high 8 bit and data 1 low 8 bit, you must convert the value to a 16 bit integer.  I will be explaining the two methods of doing this, but keep this fact in mind.
 
 In serial communication, there are protocols built-in so that we can check the validity of the data we receive.  This means that in each frame, along with data bytes there are special bytes that we can use to check if the frame we received has error.  These mechanisms are there because data transfer is not always perfect due to various reasons.  Following the transport protocol table in the datasheet, we can check for the following:
 1. start/flag bytes - each frame begins with 0x42 (ascii 'B') followed by 0x4d (ascii 'M') 
 2. frame length - compare the length of the frame received to the frame length byte
 3. checksum - the sum of the frame values is equal to this check byte
 
+I did not find checking for the frame length value necessary as checksum byte is a much more thorough method to check for error in data since it is looking at the data value also.
+
 [Resource to better understand framing in serial communication](https://eli.thegreenplace.net/2009/08/12/framing-in-serial-communications)
 
-The resulting data from the serial line is in binary format where each data block is represented by an 8 bit high and low (i.e. there is data 1 high 8 bits and data 1 low 8 bits).  To parse this into an integer that we can use, we can use the unpack() method from the struct library which will do the convert the two unsigned 8 bit integer into a unsigned 16 bit integer.  The format string is ">HHHHHHHHHHHHHH" was taken from the [adafruit's circuipython example code](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36).
+The resulting data from the serial line is in binary format where each data block is represented by two 8 bit binary (i.e. there is data 1 high 8 bits and data 1 low 8 bits).  To parse this into an integer that we can use, we can use the unpack() method from the struct library which will do the convert the two unsigned 8 bit integer into a unsigned 16 bit integer.  The format string is ">HHHHHHHHHHHHHH" was taken from the [adafruit's circuipython example code](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36).
 
-We can check if the unpack() method actually parsed the binary data correctly by manually doing the conversion ourselves [as from this forum](http://forum.arduino.cc/index.php?topic=40978.0).  If we wanted to check data 1, we would do the following
+We can also check if the unpack() method actually parsed the binary data correctly by manually doing the conversion ourselves [as from this forum](http://forum.arduino.cc/index.php?topic=40978.0).  If we wanted to confirm if data 1 was being properly parsed, we could do the following:
 >    s = ser.read(32)
 
 >    print int(ord(s[4])*256 + ord(s[5]))
-
-and it should give us the same value as our parsed value where s[4] represents data 1 high 8 bit and s[5] represents data 1 low 8 bit.
 
 The parsed data will give us the following:
 1. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) standard units
