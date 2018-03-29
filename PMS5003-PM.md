@@ -4,8 +4,7 @@ To connect the sensor to the breadboard, I needed to modify the cable as i was n
 
 ![](https://i.gyazo.com/33e563cb2bdcdee2ae966a0750aac2a9.png)
 
-I contacted the blog writer on how he connected the sensor and here is his reply.
-![]()
+I contacted the blog writer on how he connected the sensor, but unfortunately, the author did not find a suitable male connector to solder to the PCB. Instead, on the PCB I used a 4x2 standard header pins (2.54mm step), albeit one annoying part was to cut the PMS5003 wire at one end, and to solder wires with Dupont standard female connector.
 
 Following his advice, I went ahead and spliced one end of the wire to a jumper wire, although if i were to do this again i would have [crimped the end to a female header instead](https://ourairquality.org/index.php/build-an-air-quality-monitor/) as i could have directly plug the header to the gpio pins. 
 
