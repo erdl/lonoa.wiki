@@ -33,14 +33,12 @@ Frame length in this case is not particularly useful as the checksum byte is a m
 ### Parsing the frame
 The resulting data from the serial line is in binary format where each data block is represented by two 8 bit binary (i.e. there is data 1 high 8 bits and data 1 low 8 bits).  To parse this into a data type that is usable, we can use the unpack() method from the struct library which will do the convert the two unsigned 8 bit integer into a unsigned 16 bit integer.  The format string is ">HHHHHHHHHHHHHH" was taken from the [adafruit's circuipython example code](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36).  The '>' was taken from the example code, however i was not able to verify that this is the correct byte order.  The 'H' represents a conversion from unsigned short to an integer and the amount of 'H' should match the number of data were unpacking (we are unpacking data 1 - data 13 + checksum byte = 14 and therefore should have 14 'H')  Although in this case i was not able to verify if this the proper formatting string to unpack the data, i can do a manual conversion and check if the values we get are the same.
 
-Along with the unpack() method, we can actually parsed the binary data manually by doing the conversion ourselves [as from this forum](http://forum.arduino.cc/index.php?topic=40978.0).  If we wanted to confirm if data 1 was being properly parsed, we could do the following:
->    s = ser.read(32)
+Along with the unpack() method, we can actually parsed the binary data manually by doing the conversion ourselves [as from this forum](http://forum.arduino.cc/index.php?topic=40978.0).  
 
->    print int(ord(s[4])*256 + ord(s[5]))
+Here is a visual guide of how the data is read and then converted.
+![](https://i.gyazo.com/aaa6f37bc5d15d59aa43cdf8691392d3.png)
 
-and this should be the same value as the parsed value pm1_standard.
-
-## Data Output 
+### Data Output 
 
 The parsed data will give us the following:
 1. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) standard units
