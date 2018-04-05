@@ -18,22 +18,30 @@ Now that we have a cable that can be connected to the breadboard, refer to these
 
 ## Software Setup
 ### Overview
-Unlike the other sensors that we have been using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for this sensor is a 32 byte frame, which means that each "message" the sensor sends is 32 bytes long.  [To see what each byte of the frame represents refer to pages 13 - 14 of the transport protocol-Active mode table.](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)  Keep in mind that each byte is represented as an 8 bit binary data, this will be useful for understanding how to parse the data in a bit.
+Unlike the other sensors that we have been using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for this sensor is a 32 byte frame, which means that each "message" the sensor sends is 32 bytes long.  [To see what each byte of the frame represents refer to pages 13 - 14 of the transport protocol-Active mode table.](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)  Keep in mind that each byte is represented as an 8 bit binary data as this will be useful for understanding how to parse the data in a bit.
 
 ### Framing in serial communication
-In serial communication, there are protocols built-in so that we can check the validity of the data we receive.  These mechanisms are there because data transfer is not always perfect due to various reasons.  With this in mind, in each frame along with data bytes there are special bytes that we can use to check if the frame we received has error.  Following the transport protocol table in the datasheet, we can check for the following:
+In serial communication, there are protocols built-in so that we can check the validity of the data we receive.  These mechanisms are there because data transfer is not always perfect due to various reasons.  With this in mind, in each frame along with data bytes there are special bytes that we can use to check if the frame we received has error.  Following the transport protocol table in the datasheet, we are given the ability to check for the following:
 1. start/flag bytes - each frame begins with 0x42 (ascii 'B') followed by 0x4d (ascii 'M') 
 2. frame length - compare the length of the frame received to the frame length byte
 3. checksum - the sum of the frame values is equal to this check byte
 
-Frame length in this case is not particularly useful as the checksum byte is a much more powerful method of checking for error in the data as it is checking for the individual data values for each byte.
+However i found that checking for the frame length would not be as useful as compared to checking the checksum as that is a much more powerful method of checking for error in the data.  This is because the checksum byte is accounting for each byte value and we will know if there is an error in the byte received.
 
 [Resource to better understand framing in serial communication](https://eli.thegreenplace.net/2009/08/12/framing-in-serial-communications)
 
 ### Parsing the frame
-The resulting data from the serial line is in binary format where each data block is represented by two 8 bit binary (i.e. there is data 1 high 8 bits and data 1 low 8 bits).  To parse this into a data type that is usable, we can use the unpack() method from the struct library which will do the convert the two unsigned 8 bit integer into a unsigned 16 bit integer.  The format string is ">HHHHHHHHHHHHHH" was taken from the [adafruit's circuipython example code](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36).  The '>' was taken from the example code, however i was not able to verify that this is the correct byte order.  The 'H' represents a conversion from unsigned short to an integer and the amount of 'H' should match the number of data were unpacking (we are unpacking data 1 - data 14 and therefore should have 14 'H')  Although in this case i was not able to verify if this the proper formatting string to unpack the data, i can do a manual conversion and check if the values we get are the same.
+The resulting data from the serial line is in binary format where each data block is represented by two 8 bit binary (i.e. there is data 1 high 8 bits and data 1 low 8 bits).  To parse this into a data type that is usable, we can use the unpack() method from the struct library which will do the conversion from two unsigned 8 bit integer into a unsigned 16 bit integer.  [The formula to convert is ](http://forum.arduino.cc/index.php?topic=40978.0) 
+> data_16bit = (data_high_8bit)*256 + (data_low_8bit)
 
-Along with the unpack() method, we can actually parsed the binary data manually by doing the conversion ourselves [as from this forum](http://forum.arduino.cc/index.php?topic=40978.0).  Both methods of unpacking should give us the same result.
+### Formatting string
+The format string is `>HHHHHHHHHHHHHH` was taken from the [adafruit's circuipython example code](https://github.com/adafruit/Adafruit_Learning_System_Guides/blob/master/PMS5003_Air_Quality_Sensor/PMS5003_CircuitPython/main.py#L36).  
+
+The `>` represents big-endian byte order.  When data is read from the serial line, the 8 bit pair are always given in the order of high and then low.  For example, data 1 high is read first and data 1 low follows after.
+
+The `H` represents a conversion from unsigned short to an integer and the amount of 'H' should match the number of data were unpacking (we are unpacking data 1 - data 14 and therefore should have 14 'H')
+
+We can always check if the unpacking method is doing the proper conversion by manually doing conversion ourselves. 
 
 Here is a visual guide of how the data is read from the serial line and then converted to a single 16 bit integer data value.
 ![](https://i.gyazo.com/aaa6f37bc5d15d59aa43cdf8691392d3.png)
@@ -44,3 +52,5 @@ The parsed data will give us the following:
 1. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) standard units
 2. PM1.0, PM2.5, PM10.0 concentration (ug/m^3) environmental units
 3. Number of particles of sizes 0.3um, 0.5um, 1.0um, 2.5um, 5.0um and 10um per 0.1L of air
+
+I could not find proper documentation on the difference between standard and environmental units, however i tried running the sensor and directly compared the value being outputted and did not find a difference in the values i was getting.  
