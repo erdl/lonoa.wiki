@@ -1,25 +1,26 @@
 The Rigacci blog post for setting up the PMS5003 was not enough to get the sensor running, so for this sensor i will be explaining the steps i did to get it running.  This includes both the hardware and software portion of the sensor.
 ## Hardware Setup
+### Modifying the sensor cable
 To connect the sensor to the breadboard, I needed to modify the cable as i was not able to find an adapter for this specific female connector.
 
-![](https://i.gyazo.com/33e563cb2bdcdee2ae966a0750aac2a9.png)
+![](http://gdurl.com/69vw)
 
 I contacted the blog writer on how he connected the sensor, but unfortunately, the author did not find a suitable male connector to solder to the PCB. Instead, on the PCB he used a 4x2 standard header pins (2.54mm step), albeit one annoying part was to cut the PMS5003 wire at one end, and to solder wires with Dupont standard female connector.
 
 Following his advice, I went ahead and spliced one end of the wire to a jumper wire, although if i were to do this again i would have [crimped the end to a female header instead](https://ourairquality.org/index.php/build-an-air-quality-monitor/) as i could have directly plug the header to the gpio pins. 
 
 After splicing, i tinned the wires with solder to strengthen the connection and finished it off with heat shrink tubing. [I followed this tutorial on splicing wire.](https://www.wikihow.com/Splice-Wire) The finished cable would like this.
-![](https://i.gyazo.com/9230738e7053a45e01e1feb0362f4ba0.jpg)
+![](http://gdurl.com/GVYH)
 
+### Connecting the PMS5003 to the Raspberry Pi
 Now that we have a cable that can be connected to the breadboard, refer to these two pictures below to on how to connect the sensor to the raspberry pi.  One is for the sensor pin to raspberry pi and the other is for pin numbering.
 
-![](https://i.gyazo.com/899ee0e42087e2be9758245d0658295f.png)
-![](https://www.rigacci.org/wiki/lib/exe/fetch.php/doc/appunti/hardware/raspberrypi/pms5003_wires.jpg)
+![](http://gdurl.com/UIuP)
+![](http://gdurl.com/Q5je)
 
 Here is the wiring diagram for the PMS5003, please note that it is represented by the hirose ds13-8p connector as i was unable to find the part library for the sensor.  The pin numbering is the same as above and that pin 3, 7, and 8 are not connected on purpose.
 
-https://gyazo.com/5b43bb299702900fef3761892006c667
-
+![](http://gdurl.com/4Lf2)
 ## Software Setup
 ### Overview
 Unlike the other sensors that we have been using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for this sensor is a 32 byte frame, which means that each "message" the sensor sends is 32 bytes long.  [To see what each byte of the frame represents refer to pages 13 - 14 of the transport protocol-Active mode table.](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)  Keep in mind that each byte is represented as an 8 bit binary data as this will be useful for understanding how to parse the data in a bit.
@@ -48,7 +49,7 @@ The `H` represents a conversion from unsigned short to an integer and the amount
 We can always check if the unpacking method is doing the proper conversion by manually doing conversion ourselves. 
 
 Here is a visual guide of how the data is read from the serial line and then converted to a single 16 bit integer data value.
-![](https://i.gyazo.com/aaa6f37bc5d15d59aa43cdf8691392d3.png)
+![](http://gdurl.com/vG1T)
 
 ### Data Output 
 
