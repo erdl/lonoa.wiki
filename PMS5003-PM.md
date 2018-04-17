@@ -18,7 +18,7 @@ Now that we have a cable that can be connected to the breadboard, refer to these
 ![](http://gdurl.com/UIuP)
 ![](https://gdurl.com/OKDw)
 
-Here is the wiring diagram for the PMS5003, please note that it is represented by the hirose ds13-8p connector as i was unable to find the part library for the sensor.  The pin numbering is the same as above and that pin 3, 7, and 8 are not connected on purpose.
+Here is the wiring diagram for the PMS5003, please note that it is represented by the hirose ds13-8p connector as i was unable to find the part library for the sensor.  The pin numbering is the same as in the pin numbering diagram above.  Please note that pins 3,7, and 8 have been purposely left unconnected.
 
 ![](http://gdurl.com/4Lf2)
 ## Software Setup
