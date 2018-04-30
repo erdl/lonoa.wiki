@@ -19,11 +19,12 @@ If you are planning to open this unit to the internet, then this section is very
 
 The [Rasberry Pi website security page](https://www.raspberrypi.org/documentation/configuration/security.md) does a good job covering most of the necessary steps, but it lacks a much needed troubleshooting. So I will focus on that here.
 
-In essence, there are 3 things you want to make sure you did by the end of the tutorial above:
+In essence, there are 4 things you want to make sure you did by the end of the tutorial above:
 
  * **Wipe the pi user out of the unit**. It gets loads of attack attempts. No need to clutter auth.log and gamble. If you take it off properly, it won't affect the GUI (see troubleshooting for what I mean). 
  * **Change the ssh port to something else**. It keeps the auth.log clean from scriptkids.
  * **Make sudo require a password**. This one is critical. You don't want anyone to freely roam as sudo even on the pi.
+ * **public key only -- disable those username/password authentications!**. Trust me, you will get hacked.
 
 ## Troubleshooting 
 
