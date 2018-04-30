@@ -31,3 +31,15 @@ In essence, there are 4 things you want to make sure you did by the end of the t
    * **Wipe the pi user out of the unit**: When following the guide, you will likely get a message saying a process is running, so, therefore, you can't delete pi user completely. If you try to log out and then try your alternative user, a pesky tty1 process will always be there, and instantly come back if you kill it. 
       * To solve this, you need to guarantee after restart you are **prompted to select a user, instead of insta login with one of them**. Use `sudo raspi-config` and select the option which lets you choose how to boot. Then choose to let the person chooses who to login. Reboot, and then login for the first time in any user other than `pi`. The pesky tty1 will not be there, and you can delete it. 
    * **Make sudo require a password**. There is just a minor nuisance here. This file permissions are read only even for the root user. You will need to grant at least the root a write permission via chmod 600, edit it, and then make it ready only again with chmod 400. For a refresher on the codes, see [this link](https://www.linux.org/threads/file-permissions-chmod.4124/).
+
+# Access Via the Internet and Local
+
+## Local 
+
+See [how to setup ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/unix.md). Make sure you went through the security section above **first**, and disabled username and password authentication! 
+
+## Via Internet
+
+We use port forwarding in the lab. Check with Ryan or Carlos on how to do this. Other alternatives are listed in the official page:
+
+https://www.raspberrypi.org/documentation/remote-access/access-over-Internet/
