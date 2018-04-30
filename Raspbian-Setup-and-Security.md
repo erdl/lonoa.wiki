@@ -12,3 +12,21 @@ That's it. You put the microsd back into the Rasberry pi, select the Raspbian, c
 ## Troubleshooting
 
 On the Rasberry pi 3 B+, the microsd that came pre-loaded wouldn't boot the system. Apparently, this particular Rasberry PI needed a version past march or this would happen. Doing the NOOBS process above made it work. 
+
+# Security
+
+If you are planning to open this unit to the internet, then this section is very important to avoid security breaches. 
+
+The [Rasberry Pi website security page](https://www.raspberrypi.org/documentation/configuration/security.md) does a good job covering most of the necessary steps, but it lacks a much needed troubleshooting. So I will focus on that here.
+
+In essence, there are 3 things you want to make sure you did by the end of the tutorial above:
+
+ * **Wipe the pi user out of the unit**. It gets loads of attack attempts. No need to clutter auth.log and gamble. If you take it off properly, it won't affect the GUI (see troubleshooting for what I mean). 
+ * **Change the ssh port to something else**. It keeps the auth.log clean from scriptkids.
+ * **Make sudo require a password**. This one is critical. You don't want anyone to freely roam as sudo even on the pi.
+
+## Troubleshooting 
+
+   * **Wipe the pi user out of the unit**: When following the guide, you will likely get a message saying a process is running, so, therefore, you can't delete pi user completely. If you try to log out and then try your alternative user, a pesky tty1 process will always be there, and instantly come back if you kill it. 
+      * To solve this, you need to guarantee after restart you are **prompted to select a user, instead of insta login with one of them**. Use `sudo raspi-config` and select the option which lets you choose how to boot. Then choose to let the person chooses who to login. Reboot, and then login for the first time in any user other than `pi`. The pesky tty1 will not be there, and you can delete it. 
+   * **Make sudo require a password**. There is just a minor nuisance here. This file permissions are read only even for the root user. You will need to grant at least the root a write permission via chmod 700, edit it, and then make it ready only again with chmod 400. For a refresher on the codes, see [this link](https://www.linux.org/threads/file-permissions-chmod.4124/).
