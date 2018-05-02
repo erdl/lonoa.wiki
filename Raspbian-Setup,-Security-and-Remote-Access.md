@@ -17,7 +17,29 @@ On the Rasberry pi 3 B+, the microsd that came pre-loaded wouldn't boot the syst
 
 If you are planning to open this unit to the internet, then this section is very important to avoid security breaches. 
 
-The [Rasberry Pi website security page](https://www.raspberrypi.org/documentation/configuration/security.md) does a good job covering most of the necessary steps, but it lacks a much needed troubleshooting. So I will focus on that here.
+The [Rasberry Pi website security page](https://www.raspberrypi.org/documentation/configuration/security.md) does a good job covering most of the necessary steps, **however it misses important steps, so read this page first BEFORE doing it**. 
+
+## Before you delete the pi user 
+
+Specifically, **before deleting PI**, you must add the other accounts to all the groups pi belong. At the time of the writing, these were the groups:
+
+```
+pi adm dialout cdrom **sudo** audio video plugdev games users netdev input spi i2c gpio
+```
+
+This code can handle the process:
+
+```
+for GROUP in adm dialout cdrom **sudo** audio video plugdev games users netdev input spi i2c gpio; do sudo adduser <username> $GROUP; done
+```
+
+Of course, only add the necessary users to sudo. 
+
+If you did not delete the pi user, check the list of groups it belongs to be certain it matches the one above. See [this link](https://raspberrypi.stackexchange.com/questions/36168/how-to-create-new-user-in-raspberry-pi-who-has-equal-privileges-as-default-user) for further details on this. 
+
+**Remember you must do this for every user**. Should you fail to do so, the most noticiable and annoying part is the wifi option showing as disabled in the GUI. 
+
+## Check List
 
 In essence, there are 4 things you want to make sure you did by the end of the tutorial above:
 
