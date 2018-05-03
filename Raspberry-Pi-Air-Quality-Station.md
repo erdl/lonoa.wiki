@@ -17,7 +17,21 @@ To open up the configuration for the raspberry pi, run the following in the comm
 > sudo raspi-config
 
 I was not able to install the following packages for the installation portion, however i did not find it to be necessary for what we were trying to accomplish with the air quality station.
-> TODO: put packages that were not able to install
+
+    sudo apt-get update
+    sudo apt-get install build-essential python-dev python-smbus git i2c-tools
+    git clone https://github.com/adafruit/Adafruit_Python_GPIO.git
+    cd Adafruit_Python_GPIO
+    sudo python setup.py install
+
+# Useful Commands
+To show core temperature of the processor
+
+    vcgencmd measure_temp
+
+To find current i2c connection
+
+    i2cdetect -y 1 
 
 # Useful Diagrams
 
