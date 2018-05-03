@@ -14,7 +14,7 @@ For the wiring diagrams, i will be using fritzing and will be adding one sensor 
 
 # Basic Software Setup
 To open up the configuration for the raspberry pi, run the following in the command line
-> sudo raspi-config
+    sudo raspi-config
 
 I was not able to install the following packages for the installation portion, however i did not find it to be necessary for what we were trying to accomplish with the air quality station.
 
