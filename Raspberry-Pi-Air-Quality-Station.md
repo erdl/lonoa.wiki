@@ -4,9 +4,7 @@ For this project we will be following a [blog post for a Raspberry Pi Air Qualit
 * [Raspberry Pi 2 Model B V1.1](https://www.raspberrypi.org/products/raspberry-pi-2-model-b/)
 * [Adafruit CCS811 Air Quality Sensor Breakout - VOC and eCO2](https://www.adafruit.com/product/3566)
 * [Plantower PMS5003 for PM2.5 and PM10](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)
-* [BMP280 for Atmospheric Pressure, Altitude, and Temperature](https://www.ebay.com/itm/BMP280-Pressure-Sensor-Module-Arduino-High-Precision-Atmospheric-Replace-BMP180-/253311461972?hash=item3afa8a2a54%3Ag%3AmCUAAOSws8VZ4mAT&nma=true&si=8Auf0%252BB8CJd0aChw9QLfWYnVaQ0%253D&orig_cvip=true&rt=nc&_trksid=p2047675.l2557)
-* [TSL2591 High Dynamic Range Digital Light Sensor](https://www.adafruit.com/product/1980)
-* [Si7021 Temperature & Humidity Sensor](https://www.adafruit.com/product/3251)
+* [BME280 for Temperature, Humidity, Pressure](https://www.adafruit.com/product/2652)
 * [DS3231 AT24C32 Real Time Clock](https://www.ebay.com/itm/DS3231-AT24C32-IIC-precision-Real-time-clock-RTC-memory-module-For-Arduino/201478295970?hash=item2ee90ad1a2:g:UA8AAOSwHQ9WYHza)
 * [Canakit Raspberry Pi Wifi Adapter](https://www.canakit.com/raspberry-pi-wifi.html)
 
