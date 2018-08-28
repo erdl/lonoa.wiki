@@ -2,7 +2,7 @@
 With the BM280 it is capable of communicating either through I2C and SPI.  I decided to connect it with I2C since we already have multiple I2C devices connected in parallel.  Here is how your setup should look like with the BMP280 connected.  Note that we would only need to connect 5V/VCC, GND, SCL, and SDA for I2C.  The 3Vo, SDO, and CS pins are left unconnected since we are not communicating through SPI. 
 
 ![]()
-![](https://gdurl.com/J1GFa)
+![]()
 
 ## Software Setup
 I followed the [Adafruit repository](https://github.com/adafruit/Adafruit_Python_BME280) to closely to get the sensor to begin reading, specifically using the [BME280 library](https://github.com/adafruit/Adafruit_Python_BME280/blob/master/Adafruit_BME280.py) and the [example script](https://github.com/adafruit/Adafruit_Python_BME280/blob/master/Adafruit_BME280_Example.py).
