@@ -16,11 +16,11 @@ After splicing, i tinned the wires with solder to strengthen the connection and 
 Now that we have a cable that can be connected to the breadboard, refer to these two pictures below to on how to connect the sensor to the raspberry pi.  One is for the sensor pin to raspberry pi and the other is for pin numbering.
 
 ![](http://gdurl.com/UIuP)
-![](https://gyazo.com/a4973fb3d0c4ab2491d58c4dd20037b0)
+![](https://gdurl.com/OKDw)
 
 Here is the wiring diagram for the PMS5003, please note that it is represented by the hirose ds13-8p connector as i was unable to find the part library for the sensor.  The pin numbering is the same as in the pin numbering diagram above.  Please note that pins 3,7, and 8 have been purposely left unconnected.
 
-![](http://gdurl.com/4Lf2)
+![](https://i.gyazo.com/a4973fb3d0c4ab2491d58c4dd20037b0.png)
 ## Software Setup
 ### Overview
 Unlike the other sensors that we have been using, the PMS5003 communicates via serial line rather than i2c.  The communication protocol for this sensor is a 32 byte frame, which means that each "message" the sensor sends is 32 bytes long.  [To see what each byte of the frame represents refer to pages 13 - 14 of the transport protocol-Active mode table.](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)  Keep in mind that each byte is represented as an 8 bit binary data as this will be useful for understanding how to parse the data in a bit.
