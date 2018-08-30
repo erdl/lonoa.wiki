@@ -16,7 +16,7 @@ After splicing, i tinned the wires with solder to strengthen the connection and 
 Now that we have a cable that can be connected to the breadboard, refer to these two pictures below to on how to connect the sensor to the raspberry pi.  One is for the sensor pin to raspberry pi and the other is for pin numbering.
 
 ![](http://gdurl.com/UIuP)
-![](https://gdurl.com/OKDw)
+![](https://gyazo.com/a4973fb3d0c4ab2491d58c4dd20037b0)
 
 Here is the wiring diagram for the PMS5003, please note that it is represented by the hirose ds13-8p connector as i was unable to find the part library for the sensor.  The pin numbering is the same as in the pin numbering diagram above.  Please note that pins 3,7, and 8 have been purposely left unconnected.
 
