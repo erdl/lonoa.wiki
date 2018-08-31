@@ -2,7 +2,7 @@
 The TSL2591 is capable of communicating either through I2C and SPI.  Again, I decided to connect it with I2C since we already have multiple I2C devices connected in parallel.  Here is how your setup should look like with the TSL2591 connected.  Note that we would only need to connect 3V/VIN, GND, SCL, and SDA for I2C.  The 3Vo pin is left unconnected. 
 
 Refer to the following [adafruit page](https://learn.adafruit.com/adafruit-tsl2591/python-circuitpython) for hardware wiring under the "Python Computer Wiring" header.
-![]()
+![](https://i.gyazo.com/5756980dc7a6991253babd6be5e7c8b2.png)
 ![]()
 
 ## Software Setup
