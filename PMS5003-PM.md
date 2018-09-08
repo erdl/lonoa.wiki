@@ -62,4 +62,4 @@ I could not find proper documentation on the difference between standard and env
 
 ## Notes
 [PMS5003 Datasheet](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)
-* Maximum Consistency Error: ±10% @ 100~500 μg/m³
+* Maximum Consistency Error: ±10% @ 100~500 μg/m³ (pg.3)
