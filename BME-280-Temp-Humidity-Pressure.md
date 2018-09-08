@@ -6,3 +6,9 @@ With the BM280 it is capable of communicating either through I2C and SPI.  I dec
 
 ## Software Setup
 I followed the [Adafruit repository](https://github.com/adafruit/Adafruit_Python_BME280) to closely to get the sensor to begin reading, specifically using the [BME280 library](https://github.com/adafruit/Adafruit_Python_BME280/blob/master/Adafruit_BME280.py) and the [example script](https://github.com/adafruit/Adafruit_Python_BME280/blob/master/Adafruit_BME280_Example.py).
+
+## Notes
+Temperature: ±1°C (pg.10)
+Barometric Pressure: ±1hPa (pg.9)
+Relative Humidity: ±3% (pg.2)
+(BME280 Datasheet)[https://cdn-shop.adafruit.com/datasheets/BST-BME280_DS001-10.pdf]
