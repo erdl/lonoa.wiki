@@ -6,3 +6,8 @@ With the BMP280 it is capable of communicating either through I2C and SPI.  I de
 
 ## Software Setup
 I am using this [BMP280 library](https://github.com/mapko105/raspberry_BMP280_python/blob/master/Adafruit_BMP280.py) i found and followed [his example script](https://github.com/mapko105/raspberry_BMP280_python/blob/master/Adafruit_BMP280_example.py) to understand how to properly print out the values we wanted. 
+
+## Notes
+[BMP280 Datasheet](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf)
+* Temperature Accuracy: ±1°C (pg.8)
+* Barometric Pressure Accuracy: ±1hPa (pg.8)
