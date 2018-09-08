@@ -11,3 +11,4 @@ I am using this [BMP280 library](https://github.com/mapko105/raspberry_BMP280_py
 [BMP280 Datasheet](https://cdn-shop.adafruit.com/datasheets/BST-BMP280-DS001-11.pdf)
 * Temperature Accuracy: ±1°C (pg.8)
 * Barometric Pressure Accuracy: ±1hPa (pg.8)
+* Altitude Accuracy is not stated
