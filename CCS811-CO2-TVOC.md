@@ -1,3 +1,5 @@
+# Warning: This VOC sensor can't be used on the Raspberry Pi. See issue #39. 
+
 ## Hardware Setup
 
 I was able to complete the setup by following the [documentation provided by Adafruit](https://learn.adafruit.com/adafruit-ccs811-air-quality-sensor/raspberry-pi-wiring-test).  If you ever buy parts from adafruit or sparkfun, they normally provide great documentation.  
