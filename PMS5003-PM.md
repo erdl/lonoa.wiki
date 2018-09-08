@@ -59,3 +59,7 @@ The parsed data will give us the following:
 3. Number of particles of sizes 0.3um, 0.5um, 1.0um, 2.5um, 5.0um and 10um per 0.1L of air
 
 I could not find proper documentation on the difference between standard and environmental units, however i tried running the sensor and directly compared the value being outputted and did not find a difference in the values i was getting.  
+
+## Notes
+[PMS5003 Datasheet](http://www.aqmd.gov/docs/default-source/aq-spec/resources-page/plantower-pms5003-manual_v2-3.pdf)
+* Maximum Consistency Error: ±10% @ 100~500 μg/m³
