@@ -7,3 +7,7 @@ Refer to the following [adafruit page](https://learn.adafruit.com/adafruit-tsl25
 
 ## Software Setup
 Unfortunately Adafruit only provided a circuitpython example repository, so i followed this [tsl2591 repository](https://github.com/maxlklaxl/python-tsl2591/blob/master/tsl2591/read_tsl.py) and followed how to use the library to pull data.
+
+## Notes
+[TSL2591 Datasheet](https://cdn-shop.adafruit.com/datasheets/TSL25911_Datasheet_EN_v1.pdf)
+No mention about accuracy
