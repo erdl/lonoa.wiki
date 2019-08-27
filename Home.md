@@ -1,4 +1,6 @@
 # 1. What you will find here
+> How to set up a new lonoa project or add new sensors to an existing project.
+https://github.com/erdl/lonoa/wiki/Lonoa-User-Guide
 
 > We found missing data in the IT database. Is this also missing in the data source?
 
