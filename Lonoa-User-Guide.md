@@ -44,8 +44,10 @@ in order to run api_webctrl.py, webctrl rows in sensor_info need these columns t
 - last_updated_datetime - datetime 1 minute before the first reading you want to obtain
 
 ### hobo
+in order to run extract_hobo.py, hobo rows in sensor_info need these columns to be filled to run 
 - purpose_id
 - query_string - value after plot title in hobo csv (e.g. ```9790163``` in  ```"Plot Title: 9790163"```)
 - script_folder - ```hobo```
 - unit - e.g. ```kW```, ```F```, ```RH```, etc.
 - is_active - True
+You will need a row in sensor_info for each unit column in the hobo csv (which usually has 3 columns), in order for any of its readings to be inserted.
