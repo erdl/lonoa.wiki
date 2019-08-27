@@ -1,9 +1,14 @@
-# Lonoa User Guide
+Sections
+- Initial setup
+- Permissions
+- Adding new sensors
+- Database tables
+- Troubleshooting
 
-## Initial setup
+# Initial setup
 In order to set up a new lonoa project see the readme https://github.com/erdl/lonoa/blob/master/README.md
 
-## Permissions
+# Permissions
 ### File permissions
 1) lonoa
     - Running a lonoa project requires the lonoa user to have read, write, and execute file permissions on that project's folder.
@@ -20,7 +25,7 @@ In order to set up a new lonoa project see the readme https://github.com/erdl/lo
 2) general users - can add them to lonoa postgres database group, so they can access the database
     - ```psql -c 'ALTER GROUP lonoa ADD USER <username>;' <database name>```
 
-## Adding new sensors (with existing script_folders)
+# Adding new sensors (with existing script_folders)
 
 Add new sensors to the sensor_info table, in order to start acquiring their readings.
 
@@ -51,3 +56,9 @@ in order to run extract_hobo.py, hobo rows in sensor_info need these columns to 
 - unit - e.g. ```kW```, ```F```, ```RH```, etc.
 - is_active - True
 You will need a row in sensor_info for each unit column in the hobo csv (which usually has 3 columns), in order for any of its readings to be inserted.
+
+# Database tables
+TODO
+
+# Troubleshooting
+TODO
