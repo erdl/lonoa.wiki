@@ -61,4 +61,61 @@ You will need a row in sensor_info for each unit column in the hobo csv (which u
 TODO
 
 # Troubleshooting
-TODO
+1) **I added a new sensor to the sensor_info table but it's not acquiring data**
+   - Check that all required fields in sensor_info have been filled
+   - Check that is_active column in sensor_info is True
+   - Check that the data_sensor_info_mapping column has been filled in correctly for hobo and egauge
+      -needs to exactly match csv column name in:
+         -csv data returned by egauge api
+         -in hobo csv
+   -Try to run the script manually and see if it runs successfully or returns any errors
+      - STEPS
+         - ssh into server
+         - su lonoa
+         - cd /home/lonoa/<repo name>/<script folder>/script
+         - python3 <script name>
+      - If it returns no errors and still does not insert data into readings, check to make sure is_active column in sensor_info is set to True
+   - Check that there is a crontab job running for that repo and script_folder
+      - STEPS
+         - ssh into server
+         - su lonoa
+         - crontab -e
+      - If init_crontab.py does not have a job scheduled, run init_crontab.py
+         - STEPS
+            - ssh into server
+            - su lonoa
+            - cd /home/lonoa/<repo name>
+            - python3 init_crontab.py
+
+2) **One of my existing sensors in sensor_info is running but not acquiring data**
+   - Check error_log table (if hobo also check error_log_details table)
+      - STEPS
+         - ssh into server
+         - psql <database_name>
+         - SELECT * from error_log WHERE purpose_id=<purpose id> AND was_success=False ORDER BY log_id desc;
+         - SELECT * from error_log_details WHERE log_id=<error_log.log_id>;
+   - Check error.log file in script_folder
+      - STEPS
+         - ssh into server
+         - su lonoa
+         - cd /home/lonoa/<repo name>/<script_folder>/script
+         - vim error.log
+
+
+3) **My data acquisition scripts are running but they keep returning errors**
+   - HTTPError or ConnectionError
+      -likely due to internet connection issues
+         - data source (webctrl, egauge) may not have been connected to internet
+         - server may not have been connected to the internet
+   - IntegrityError
+      - Usually caused by trying to insert duplicate readings
+         - webctrl - one job might have run so long that a new job was run tried to insert duplicate readings
+         - hobo - the file may have some readings already in the database
+      - Make sure that sensor_info's last_updated_datetime column is not less than one of the readings in the database
+          - if it is less, manually change last_updated_datetime to be equal to or later than latest datetime value in reading table for that purpose_id
+   - TypeError
+      - May be returned when a value is missing from the database
+         - webctrl
+             - Check that webctrl api has a row in api_authentication with username and password
+   - Exception
+      - hobo - readings from csv file might have already been inserted into the database
