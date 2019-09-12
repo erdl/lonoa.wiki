@@ -58,7 +58,7 @@ in order to run extract_hobo.py, hobo rows in sensor_info need these columns to 
 You will need a row in sensor_info for each unit column in the hobo csv (which usually has 3 columns), in order for any of its readings to be inserted.
 
 # Database tables
-TODO
+See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://github.com/erdl/lonoa/blob/master/egauge/script/orm_egauge.py
 
 # Troubleshooting
 1) **I added a new sensor to the sensor_info table but it's not acquiring data**
