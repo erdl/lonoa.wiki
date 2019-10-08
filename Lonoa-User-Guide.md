@@ -4,6 +4,7 @@ Sections
 - Adding new sensors
 - Database tables
 - Troubleshooting
+- Notes
 
 # Initial setup
 In order to set up a new lonoa project see the readme https://github.com/erdl/lonoa/blob/master/README.md
@@ -123,4 +124,22 @@ See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://
 # Notes
 
 1) Readings with purpose_id's 98 and 111 are not currently used (see https://github.com/erdl/lonoa/issues/96)
-2) Project folder name should not be renamed after deployment
+2) Project repository's folder name should not be renamed after deployment without updating database
+   - is initially set by init_database.py if 'project' table has no values in the column project_folder_path
+   - Steps to rename folder:
+      - 1 deactivate active lonoa sensors
+         - ```update sensor_info set is_active=False where is_active=True;```
+      - 2 deactivate lonoa crontab jobs
+         - wait for init_crontab to run 
+         - OR run init_crontab.py 
+            - ```python3 <path to project repo>/<project repo>/init_crontab.py```
+      - 3 rename the project repository's folder
+      - 4 run init_database.py
+         - ```python3 <path to project repo>/<project repo>/init_database.py <project name>``` 
+      - 5 reactivate desired sensors
+         - ```update sensor_info set is_active=True where <some condition>;```
+      - 6 reactivate lonoa crontab jobs
+         - wait for init_crontab to run 
+         - OR run init_crontab.py
+            - ```python3 <path to project repo>/<project repo>/init_crontab.py```
+
