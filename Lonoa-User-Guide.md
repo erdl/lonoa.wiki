@@ -119,3 +119,8 @@ See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://
              - Check that webctrl api has a row in api_authentication with username and password
    - Exception
       - hobo - readings from csv file might have already been inserted into the database
+
+# Notes
+
+1) Readings with purpose_id's 98 and 111 are not currently used (see https://github.com/erdl/lonoa/issues/96)
+2) Project folder name should not be renamed after deployment
