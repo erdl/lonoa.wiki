@@ -2,6 +2,7 @@ Sections
 - Initial setup
 - Permissions
 - Adding new sensors
+- Running lonoa manually
 - Database tables
 - Troubleshooting
 - Notes
@@ -57,6 +58,31 @@ in order to run extract_hobo.py, hobo rows in sensor_info need these columns to 
 - unit - e.g. ```kW```, ```F```, ```RH```, etc.
 - is_active - True
 You will need a row in sensor_info for each unit column in the hobo csv (which usually has 3 columns), in order for any of its readings to be inserted.
+
+# Running scripts manually
+For the examples below, the project's folder name is lonoa_frogs.
+
+Before running lonoa manually using the commands below you should:
+1) ssh into the server   
+2) run the command ```su lonoa``` (to substitute in the lonoa user, which should have the proper permissions to run the scripts)
+
+## egauge
+```
+cd lonoa_frogs/egauge/script/
+python3 api_egauge.py
+```
+
+## webctrl
+```
+cd lonoa_frogs/webctrl/script/
+python3 api_webctrl.py
+```
+
+## hobo
+```
+cd lonoa_frogs/hobo/script/
+python3 extract_hobo.py
+```
 
 # Database tables
 See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://github.com/erdl/lonoa/blob/master/egauge/script/orm_egauge.py
