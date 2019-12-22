@@ -1,13 +1,14 @@
-Sections
-- Initial setup
-- Permissions
-- Adding new sensors
-- Running lonoa manually
-- Database tables
-- Troubleshooting
-- Notes
+# Sections
+- [Initial_setup](#Initial_setup)
+- [Permissions](#Permissions)
+- [Adding_new_sensors](#Adding_new_sensors)
+- [Running_scripts_manually](#Running_scripts_manually)
+- [Uploading_hobo_csv_files](#Uploading_hobo_csv_files)
+- [Database_tables](#Database_tables)
+- [Troubleshooting](#Troubleshooting)
+- [Notes](#Notes)
 
-# Initial setup
+# Initial_setup
 In order to set up a new lonoa project see the readme https://github.com/erdl/lonoa/blob/master/README.md
 
 # Permissions
@@ -27,7 +28,9 @@ In order to set up a new lonoa project see the readme https://github.com/erdl/lo
 2) general users - can add them to lonoa postgres database group, so they can access the database
     - ```psql -c 'ALTER GROUP lonoa ADD USER <username>;' <database name>```
 
-# Adding new sensors (with existing script_folders)
+# Adding_new_sensors 
+
+## Adding new sensors with existing script_folders
 
 Add new sensors to the sensor_info table, in order to start acquiring their readings.
 
@@ -59,23 +62,27 @@ in order to run extract_hobo.py, hobo rows in sensor_info need these columns to 
 - is_active - True
 You will need a row in sensor_info for each unit column in the hobo csv (which usually has 3 columns), in order for any of its readings to be inserted.
 
-# Adding a new sensor after adding a new script_folder + data acquisition script
+## Adding a new sensor after adding a new script_folder + data acquisition script
 
-### You should already have created a new script folder with a working data acquisition script
+### Prerequirements
+
+You should already have created a new script folder with a working data acquisition script
+
 ```lonoa/<script folder>/script/api_<script_folder>.py```
+- ex. ```lonoa/raspberry_pi/script/api_raspberry_pi.py```
 
-### Update sensor_info.script_folder column (with Postgres enum datatype)
+### 1. Update sensor_info.script_folder column (with Postgres enum datatype) in database
 
-add value to enum
+Add new value to enum
 
 ```ALTER TYPE <enum name> ADD VALUE '<value>';```
+- ex. ```ALTER TYPE scriptfolderenum ADD VALUE 'raspberry_pi';```
 
-```ALTER TYPE sensortypeenum ADD VALUE 'raspberry_pi';```
+### 2. Add new script_folder value to orm python file's ScriptFolderEnum class
 
+### 3. Add new sensors to sensor_info with appropriate values set
 
-### 
-
-# Running scripts manually
+# Running_scripts_manually
 For the examples below, the project's folder name is lonoa_frogs.
 
 Before running lonoa manually using the commands below you should:
@@ -100,7 +107,12 @@ cd lonoa_frogs/hobo/script/
 python3 extract_hobo.py
 ```
 
-# Database tables
+# Uploading_hobo_csv_files
+
+Upload csv into ```<project name>/hobo/script/to-insert/```
+   - ex ```lonoa/hobo/script/to-insert/```
+
+# Database_tables
 See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://github.com/erdl/lonoa/blob/master/egauge/script/orm_egauge.py
 
 # Troubleshooting
