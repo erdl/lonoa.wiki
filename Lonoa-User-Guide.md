@@ -197,7 +197,8 @@ See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://
          - OR run init_crontab.py
             - ```python3 <path to project repo>/<project repo>/init_crontab.py```
 3) The database columns sensor_info.script_folder and error_log.pipeline_stage both use the postgres datatype  enum (https://www.postgresql.org/docs/9.5/datatype-enum.html).
-You will likely need to modify the script_folder enum (in the project database) and the ScriptFolderEnum class in the lonoa orm file whenever you add a new script folder for a new sensor type.
+   - The name of the enum in the postgres database corresponds to its class name in the lonoa orm file.
+   - You will likely need to modify the script_folder enum (in the project database) and the ScriptFolderEnum class in the lonoa orm file whenever you add a new script folder for a new sensor type.
    - get values in enum
       - ```SELECT enum_range(NULL::<enum name>);```
          - ex: ```SELECT enum_range(NULL::PipelineStageEnum);```
