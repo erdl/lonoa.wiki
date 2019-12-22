@@ -75,7 +75,7 @@ You should already have created a new script folder with a working data acquisit
 
 Add new value to enum
 
-```ALTER TYPE <enum name> ADD VALUE '<value>';```
+```ALTER TYPE <enum class name> ADD VALUE '<value>';```
 - ex. ```ALTER TYPE scriptfolderenum ADD VALUE 'raspberry_pi';```
 
 ### 2. Add new script_folder value to orm python file's ScriptFolderEnum class
@@ -196,4 +196,11 @@ See https://github.com/erdl/lonoa/issues/112#issuecomment-525130397 and https://
          - wait for init_crontab to run 
          - OR run init_crontab.py
             - ```python3 <path to project repo>/<project repo>/init_crontab.py```
-
+3) The database columns sensor_info.script_folder and error_log.pipeline_stage both are of the postgres datatype  enum (https://www.postgresql.org/docs/9.5/datatype-enum.html).
+You will likely need to modify the script_folder enum (in the project database) and the ScriptFolderEnum class in the lonoa orm file whenever you add a new script folder for a new sensor type.
+   - get values in enum
+      - ```SELECT enum_range(NULL::<enum name>);```
+         - ex: ```SELECT enum_range(NULL::PipelineStageEnum);```
+   - add value to enum
+      - ```ALTER TYPE <enum name> ADD VALUE '<value>';```
+         - ex: ```ALTER TYPE ScriptFolderEnum ADD VALUE 'raspberry_pi';```
