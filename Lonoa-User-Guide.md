@@ -59,6 +59,22 @@ in order to run extract_hobo.py, hobo rows in sensor_info need these columns to 
 - is_active - True
 You will need a row in sensor_info for each unit column in the hobo csv (which usually has 3 columns), in order for any of its readings to be inserted.
 
+# Adding a new sensor after adding a new script_folder + data acquisition script
+
+### You should already have created a new script folder with a working data acquisition script
+```lonoa/<script folder>/script/api_<script_folder>.py```
+
+### Update sensor_info.script_folder column (with Postgres enum datatype)
+
+add value to enum
+
+```ALTER TYPE <enum name> ADD VALUE '<value>';```
+
+```ALTER TYPE sensortypeenum ADD VALUE 'raspberry_pi';```
+
+
+### 
+
 # Running scripts manually
 For the examples below, the project's folder name is lonoa_frogs.
 
